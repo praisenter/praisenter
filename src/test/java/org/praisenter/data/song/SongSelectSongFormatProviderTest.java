@@ -20,6 +20,7 @@ public class SongSelectSongFormatProviderTest {
 	public void testTxtExample01() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/songselect-example01.txt").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		SongSelectSongFormatProvider provider = new SongSelectSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -113,6 +114,7 @@ public class SongSelectSongFormatProviderTest {
 	public void testTxtExample02() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/songselect-example02.txt").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		SongSelectSongFormatProvider provider = new SongSelectSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -207,6 +209,7 @@ public class SongSelectSongFormatProviderTest {
 	public void testTxtExample03() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/songselect-example03.txt").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		SongSelectSongFormatProvider provider = new SongSelectSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -272,6 +275,7 @@ public class SongSelectSongFormatProviderTest {
 	public void testTxtExample04() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/songselect-example04.txt").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		SongSelectSongFormatProvider provider = new SongSelectSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -349,6 +353,7 @@ public class SongSelectSongFormatProviderTest {
 	public void testUsrExample01() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/songselect-example01.usr").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		SongSelectSongFormatProvider provider = new SongSelectSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -445,6 +450,7 @@ public class SongSelectSongFormatProviderTest {
 	public void testUsrExample02() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/songselect-example02.usr").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		SongSelectSongFormatProvider provider = new SongSelectSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		

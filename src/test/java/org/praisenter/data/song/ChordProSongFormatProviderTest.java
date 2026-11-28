@@ -48,6 +48,7 @@ public class ChordProSongFormatProviderTest {
 	public void testAllVariations() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/chordpro-example19.cho").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		ChordProSongFormatProvider provider = new ChordProSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		

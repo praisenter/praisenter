@@ -35,6 +35,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample01() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example01.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -112,6 +113,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample02() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example02.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -193,6 +195,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample03() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example03.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -357,6 +360,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample04() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example04.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -619,6 +623,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample05() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example05.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -738,6 +743,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample06() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example06.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -884,6 +890,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample07() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example07.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -986,6 +993,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample08() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example08.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
@@ -1095,6 +1103,7 @@ public class OpenLyricsSongFormatProviderTest {
 	public void testExample09() throws URISyntaxException, IOException {
 		Path songPath = Path.of(ClassLoader.getSystemResource("org/praisenter/data/song/openlyrics-example09.xml").toURI());
 		SongPersistAdapter adpt = new SongPersistAdapter(this.path);
+		adpt.initialize();
 		OpenLyricsSongFormatProvider provider = new OpenLyricsSongFormatProvider();
 		DataImportResult<Song> songs = provider.imp(adpt, songPath);
 		
