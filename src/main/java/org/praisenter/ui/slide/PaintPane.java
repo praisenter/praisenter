@@ -180,7 +180,7 @@ final class PaintPane extends StackPane implements Playable {
 		}, this.slidePaint, this.slideBorder, this.slideWidth, this.slideHeight));
 		
 		this.mediaView.preserveRatioProperty().bind(Bindings.createBooleanBinding(() -> {
-			return this.scaleType.get() != ScaleType.NONUNIFORM;
+			return this.scaleType.get() == ScaleType.UNIFORM;
 		}, this.scaleType));
 		
 		this.mediaView.fitWidthProperty().bind(Bindings.createDoubleBinding(() -> {
@@ -188,7 +188,7 @@ final class PaintPane extends StackPane implements Playable {
 			double h = this.slideHeight.get();
 			ScaleType type = this.scaleType.get();
 			if (type == null || w <= 0 || h <= 0) return 0.0;
-			if (type == ScaleType.NONE) return 0.0;
+			if (type == ScaleType.NONE) return w;
 			if (type == ScaleType.UNIFORM) {
 				if (w < h) return w;
 				return 0.0;
@@ -204,7 +204,7 @@ final class PaintPane extends StackPane implements Playable {
 			double h = this.slideHeight.get();
 			ScaleType type = this.scaleType.get();
 			if (type == null || w <= 0 || h <= 0) return 0.0;
-			if (type == ScaleType.NONE) return 0.0;
+			if (type == ScaleType.NONE) return h;
 			if (type == ScaleType.UNIFORM) {
 				if (w > h) return h;
 				return 0.0;
