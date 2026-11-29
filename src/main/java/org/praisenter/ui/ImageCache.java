@@ -50,6 +50,30 @@ public final class ImageCache implements AutoCloseable {
 	 */
 	private synchronized Image getOrLoad(ImageCacheKey key, String location, Supplier<SuppliedImage> supplier) {
 		this.evict();
+		Image image = this.getImageIfValid(key, location);
+		if (image != null) {
+			return image;
+		}
+
+		LOGGER.debug("Image for key: {} was not found in the cache. Loading...", key);
+		SuppliedImage suppliedImage = supplier.get();
+		if (suppliedImage == null) {
+			return null;
+		}
+
+		CachedImage cachedImage = suppliedImage.cachedImage;
+		image = suppliedImage.image;
+		if (image != null) {
+			LOGGER.debug("Image loaded for key: {}", key);
+			this.images.put(key, cachedImage);
+		} else {
+			LOGGER.warn("Image was loaded but was null.", key);
+		}
+
+		return image;
+	}
+
+	private synchronized Image getImageIfValid(ImageCacheKey key, String location) {
 		if (this.images.containsKey(key)) {
 			CachedImage cachedImage = this.images.get(key);
 			Image image = cachedImage.getImage();
@@ -68,23 +92,7 @@ public final class ImageCache implements AutoCloseable {
 				}
 			}
 		}
-
-		LOGGER.debug("Image for key: {} was not found in the cache. Loading...", key);
-		SuppliedImage suppliedImage = supplier.get();
-		if (suppliedImage == null) {
-			return null;
-		}
-
-		CachedImage cachedImage = suppliedImage.cachedImage;
-		Image image = suppliedImage.image;
-		if (image != null) {
-			LOGGER.debug("Image loaded for key: {}", key);
-			this.images.put(key, cachedImage);
-		} else {
-			LOGGER.warn("Image was loaded but was null.", key);
-		}
-
-		return image;
+		return null;
 	}
 	
 	// helpers
@@ -132,27 +140,6 @@ public final class ImageCache implements AutoCloseable {
 		});
 	}
 
-	/**
-	 * Returns true if the given image id is present in the image cache.
-	 * <p>
-	 * NOTE: This only checks for the presence of the image in the cache and 
-	 * whether it is non-null. It does not check if the image has been updated
-	 * on the file system.  In most cases this doesn't matter because cached
-	 * images are from Images or Videos which can't be updated in Praisenter.
-	 * @param id the id
-	 * @return true if the id exists, and it's image is non-null
-	 */
-	public synchronized boolean isImageCached(UUID id) {
-		ImageCacheKey key = new ImageCacheKey(ImageCacheKeyType.MEDIA_IMAGE, id.toString());
-		if (this.images.containsKey(key)) {
-			CachedImage ci = this.images.get(key);
-			if (ci != null && ci.getImageReference().get() != null) {
-				return true;
-			}
-		}
-		return false;
-	}
-	
 	/**
 	 * Returns the cached image for the given image or loads the image given the classpath
 	 * path if the image is not in the cache.

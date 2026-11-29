@@ -196,15 +196,9 @@ public final class SlidePreparer {
 			Media media = this.context.getWorkspaceManager().getItem(Media.class, mediaId);
 			if (media != null) {
 				if (media.getMediaType() == MediaType.IMAGE) {
-					if (!this.context.getImageCache().isImageCached(mediaId)) {
-						LOGGER.trace("Image media '{}' has not been loaded yet", media.getName());
-						mediaToLoad.put(media.getId(), media.getMediaPath());
-					}
+					mediaToLoad.put(media.getId(), media.getMediaPath());
 				} else if (media.getMediaType() == MediaType.VIDEO && mode != SlideMode.PRESENT) {
-					if (!this.context.getImageCache().isImageCached(mediaId)) {
-						LOGGER.trace("Video media image '{}' has not been loaded yet", media.getName());
-						mediaToLoad.put(media.getId(), media.getMediaImagePath());
-					}
+					mediaToLoad.put(media.getId(), media.getMediaImagePath());
 				}
 			}
 		}
