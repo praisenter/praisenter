@@ -31,6 +31,7 @@ final class MediaPathResolver extends BasicPathResolver<Media> implements PathRe
 	}
 
 	public void initialize() throws IOException {
+		super.initialize();
 		Files.createDirectories(this.mediaPath);
 		Files.createDirectories(this.imagePath);
 		Files.createDirectories(this.thumbPath);
