@@ -345,7 +345,7 @@ public final class MediaObjectPicker extends EditorFieldGroup {
 			mo.setMuted(this.mute.get());
 			mo.setRepeatEnabled(this.repeatEnabled.get());
 			ScaleType st = this.scaleType.get();
-			mo.setScaleType(st == null ? ScaleType.NONE : st);
+			mo.setScaleType(st == null ? ScaleType.UNIFORM : st);
 			return mo;
 		}
 		return null;
