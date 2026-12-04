@@ -91,6 +91,8 @@ public enum Action {
 	DOWNLOAD_UNBOUND_BIBLES("action.download.unbound"),
 	DOWNLOAD_OPENSONG_BIBLES("action.download.opensong"),
 	
+	ONLINE_MANUAL("action.online.manual", getGraphicSupplier(Icons.MANUAL)),
+
 	QUICK_SLIDE_FROM_MEDIA("action.new.slide.fromMedia", getGraphicSupplier(Icons.NEW)),
 	QUICK_SLIDE_FROM_QUEUED("action.new.slide.fromQueue", getGraphicSupplier(Icons.NEW))
 	;

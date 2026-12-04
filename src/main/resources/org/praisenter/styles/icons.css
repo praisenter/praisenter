@@ -278,6 +278,7 @@
 .p-icon-web-forward { -fx-shape: -icon-web-forward; }
 .p-icon-web-refresh { -fx-shape: -icon-web-refresh; }
 .p-icon-web-home { -fx-shape: -icon-web-home; }
+.p-icon-manual { -fx-shape: -icon-manual; }
 
 .p-icon {
 	-fx-background-color: -color-fg-default;
@@ -864,6 +865,14 @@
 
 /** w:18, h:18 */
 .p-icon-web {
+	-w: 1.28571428571428em;
+	-h: 1.28571428571428em;
+    -fx-max-height: -h; -fx-min-height: -h; -fx-pref-height: -h;
+    -fx-pref-width: -w; -fx-min-width: -w; -fx-max-width: -w;
+}
+
+/** w:18, h:18 */
+.p-icon-manual {
 	-w: 1.28571428571428em;
 	-h: 1.28571428571428em;
     -fx-max-height: -h; -fx-min-height: -h; -fx-pref-height: -h;

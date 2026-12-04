@@ -92,6 +92,7 @@ public final class Icons {
 	public static final String WEB_REFRESH = "p-icon-web-refresh";
 	public static final String WEB_HOME = "p-icon-web-home";
 	public static final String WEB = "p-icon-web";
+	public static final String MANUAL = "p-icon-manual";
 	
 	public static final String COLOR_WARN = "p-icon-color-warn";
 	public static final String COLOR_DANGER = "p-icon-color-danger";

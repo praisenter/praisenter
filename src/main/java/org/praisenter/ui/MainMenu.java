@@ -174,6 +174,7 @@ final class MainMenu extends MenuBar {
 				this.createMenuItem(Action.DOWNLOAD_ZEFANIA_BIBLES),
 				this.createMenuItem(Action.DOWNLOAD_OPENSONG_BIBLES),
 				new SeparatorMenuItem(),
+				this.createMenuItem(Action.ONLINE_MANUAL),
 				this.createMenuItem(Action.CHECK_FOR_UPDATE),
 				this.createMenuItem(Action.ABOUT));
 		
@@ -268,6 +269,9 @@ final class MainMenu extends MenuBar {
 				return;
 			case DOWNLOAD_OPENSONG_BIBLES:
 				DesktopLauncher.browse("https://opensong.org/downloads/#bibles");
+				return;
+			case ONLINE_MANUAL:
+				DesktopLauncher.browse("https://manual.praisenter.org");
 				return;
 			case ABOUT:
 				this.showAbout();

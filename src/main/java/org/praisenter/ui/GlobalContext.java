@@ -461,6 +461,7 @@ public final class GlobalContext implements AutoCloseable {
 			case DOWNLOAD_UNBOUND_BIBLES:
 			case DOWNLOAD_ZEFANIA_BIBLES:
 			case DOWNLOAD_OPENSONG_BIBLES:
+			case ONLINE_MANUAL:
 				return true;
 			case INCREASE_FONT_SIZE:
 				return this.workspaceManager.getWorkspaceConfiguration().getApplicationFontSize() < 22;
