@@ -389,6 +389,7 @@
                                 <arg>--no-header-files</arg>
                                 <arg>--strip-debug</arg>
                                 <arg>--no-man-pages</arg>
+                                <arg>--generate-cds-archive</arg>
                             </args>
                         </configuration>
                     </execution>

@@ -13,7 +13,7 @@ A free and open source presentation software package for Churches, providing dis
 ## Requirements:
 * Windows 10 x64 22H2 or higher (most testing occurs on Windows 11)
 * Ubuntu 22.04 x64 or higher
-* Mac OS 13.0 to 27 (when Rosetta support is ended)
+* Mac OS 13.0 or higher (intel and arm)
 * Plenty of RAM (4 or more)
 * A decent/recent multicore CPU
 * At least 2 video outputs
