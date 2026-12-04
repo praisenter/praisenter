@@ -108,7 +108,7 @@ final class AboutPane extends BorderPane {
 		
 		StackPane left = new StackPane();
 		left.getStyleClass().add(ABOUT_LEFT_CSS);
-		ImageView logo = new ImageView(AboutPane.class.getResource("/org/praisenter/logo/icon128x128.png").toExternalForm());
+		ImageView logo = new ImageView(AboutPane.class.getResource("/org/praisenter/logo/icon128x128r.png").toExternalForm());
 		left.getChildren().add(logo);
 		
 		StackPane.setAlignment(logo, Pos.TOP_CENTER);

@@ -40,6 +40,8 @@ final class InstallUpgradeLogger {
 	private final void log(String level, String message) {
 		try (FileWriter fw = new FileWriter(upgradeLogFile.toFile(), true);
 			 BufferedWriter bw = new BufferedWriter(fw)) {
+			bw.write(LocalDateTime.now().toString());
+			bw.write(" ");
 			bw.write(level);
 			bw.write(" ");
 			bw.write(message);

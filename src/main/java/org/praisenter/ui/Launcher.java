@@ -1,9 +1,17 @@
 package org.praisenter.ui;
 
+import org.praisenter.utility.RuntimeProperties;
+
 // required unless doing all modules (which we can't right now)
 // https://github.com/javafxports/openjdk-jfx/issues/236#issuecomment-426583174
 public class Launcher {
 	public static void main(String[] args) {
+        // fix for HttpClient on Windows in appx confinement
+        // JAVABUG [Windows] HttpClient fails in appx confinement https://bugs.openjdk.org/browse/JDK-8286052
+        if (RuntimeProperties.IS_WINDOWS_OS) {
+            System.setProperty("com.sun.webkit.useHTTP2Loader", "false");
+        }
+
         // fix for Snap package user home directory issue
         // preventing the save of preferences allowed when
         // starting the app (like what screens to share)

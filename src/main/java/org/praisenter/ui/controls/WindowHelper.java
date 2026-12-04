@@ -20,14 +20,31 @@ public final class WindowHelper {
 	static {
 		// load window icons once
 		ICONS = new ArrayList<>();
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon16x16alt.png").toExternalForm()));
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon32x32.png").toExternalForm()));
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon48x48.png").toExternalForm()));
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon64x64.png").toExternalForm()));
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon96x96.png").toExternalForm()));
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon128x128.png").toExternalForm()));
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon256x256.png").toExternalForm()));
-		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon512x512.png").toExternalForm()));
+		// square icons
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon16x16alt.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon20x20.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon24x24.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon32x32.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon40x40.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon48x48.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon64x64.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon96x96.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon128x128.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon256x256.png").toExternalForm()));
+		// ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon512x512.png").toExternalForm()));
+		// rounded icons
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon16x16r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon20x20r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon24x24r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon32x32r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon40x40r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon48x48r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon64x64r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon96x96r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon128x128r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon256x256r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon512x512r.png").toExternalForm()));
+		ICONS.add(new Image(Praisenter.class.getResource("/org/praisenter/logo/icon1024x1024r.png").toExternalForm()));
 	}
 	
 	public static final Scene createSceneWithOwnerCss(Parent root, Window owner) {

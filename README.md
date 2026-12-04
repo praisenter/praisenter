@@ -130,6 +130,37 @@ On Windows, the full Maven build also creates an installer using `jpackage`. Ins
 Install WiX Toolset 6.x:
 https://github.com/wixtoolset/wix/releases
 
+#### Self-signing for local testing MSIX
+Download the .msixupload from GitHub, extract the .msix from there, sign it using the commands below, then double click the .msix to install it.
+```powershell
+# install SDK to get signtool
+winget install Microsoft.WindowsSDK.10.0.26100
+# generate a self-signed certificate using the same publisher name as the MSIX
+$thumbprint = New-SelfSignedCertificate -Type Custom -Subject "CN=1E2B68F1-06A6-45AC-9BB6-9C7779F64943" -KeyUsage DigitalSignature -FriendlyName "Praisenter Self-Signed Cert" -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+# export the certificate, then install it into trusted people
+Export-Certificate -Cert "Cert:\CurrentUser\My\$thumbprint" -FilePath praisenter-ssc.cer
+Import-Certificate -FilePath "praisenter-ssc.cer" -CertStoreLocation "Cert:\LocalMachine\TrustedPeople"
+# sign the MSIX
+signtool sign /debug /v /fd SHA256 /sha1 "$thumbprint" "Praisenter_3.1.14.0_x64.msix"
+```
+
+#### Icon generation from logo.svg
+```powershell
+# install ImageMagick if not already installed
+winget install ImageMagick.ImageMagick
+# generate sized images from svg
+16,20,24,32,40,48,64,96,128,256,512,1024 | ForEach-Object { magick -background none -density 384 logo.svg -resize "${_}x${_}" "PNG32:icon${_}x${_}r.png" }
+# build a .ico (NOTE: 256 is the largest an ico can hold)
+magick -background none logo.svg -define icon:auto-resize=256,128,96,64,48,40,32,24,20,16 icon.ico
+# verify .ico contents
+magick identify logo.ico
+```
+
+#### MSIX image generation from logo.svg
+Using magick to generate assets from the logo.svg
+```powershell
+.\generate-msix-assets.ps1 -SvgPath ".\src\main\resources\org\praisenter\logo\logo.svg" -OutDir ".\msix\Assets"
+```
 
 ### Ubuntu
 The project produces two artifacts for Ubuntu: A Debian package (.deb) and a Snapcraft Snap (.snap).  The `.snap` is the preferred installation method since it's built using `core22` and supports multiple versions of Ubuntu.  The `.deb` is an alternative installation method, but only supports the version of Ubuntu it was build on - in this case whatever the GitHub runner `ubuntu-latest` is on.
