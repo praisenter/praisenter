@@ -30,3 +30,6 @@
 --java-options "--enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.media,javafx.web"
 --java-options "-Dpraisenter.ffmpeg.dir=$APPDIR/natives/ffmpeg/bin"
 --java-options "-Dpraisenter.ndi.dir=$APPDIR/natives/ndi/lib"
+--java-options "-Xshare:auto"
+--java-options "-XX:+AutoCreateSharedArchive"
+--java-options "-XX:SharedArchiveFile=${LOCALAPPDATA}/org.praisenter.jsa"

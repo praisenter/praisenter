@@ -158,6 +158,9 @@ public final class LifecycleHandler {
     	props.forEach((k, v) -> {
     		LOGGER.debug(k + "=" + v);
     	});
+
+		// perform CDS health check
+		CdsHealthChecker.performCdsHealthCheck();
     	
     	// verify features
     	LOGGER.info("Verifying required Java FX features.");
