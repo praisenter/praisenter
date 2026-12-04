@@ -47,7 +47,9 @@ public final class BufferedImagePngJsonSerializer extends JsonSerializer<Buffere
 	@Override
 	public void serialize(BufferedImage value, JsonGenerator generator, SerializerProvider provider) throws IOException, JsonProcessingException {
 		try (ByteArrayOutputStream bo = new ByteArrayOutputStream()) {
-			ImageIO.write(value, "png", bo);
+			if (!ImageIO.write(value, "png", bo)) {
+				throw new IOException("Failed to write image as PNG");
+			}
 			byte[] data = bo.toByteArray();
 			generator.writeBinary(data);
 		}
