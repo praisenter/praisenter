@@ -242,7 +242,9 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
 				content.put(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY, data);
 				
 				Clipboard clipboard = Clipboard.getSystemClipboard();
-				clipboard.setContent(content);
+				if (!clipboard.setContent(content)) {
+					LOGGER.error("Failed to set the clipboard content for the slide reference array.");
+				}
 				
 				this.fireEvent(new ActionStateChangedEvent(this, this, ActionStateChangedEvent.CLIPBOARD));
 			} catch (Exception e) {
@@ -287,7 +289,7 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
 		try {
 			String data = JsonIO.write(new SlideReference[] { slideReference });
 			content.putString(slideReference.getName());
-			content.put(DataFormats.PRAISENTER_INDEX, items.indexOf(slideReference));
+			content.put(DataFormats.PRAISENTER_INDEX, String.valueOf(items.indexOf(slideReference)));
 			content.put(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY, data);
 		} catch (Exception e) {
 			LOGGER.error("Failed to serialize the slide reference when starting drag-n-drop: ", e);
@@ -297,14 +299,16 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
 		Image image = cell.snapshot(params, null);
 		
 		dragboard.setDragView(image);
-        dragboard.setContent(content);
+        if (!dragboard.setContent(content)) {
+			LOGGER.error("Failed to set the dragboard content for the slide reference.");
+		}
 
         event.consume();
     }
 
     private void dragOver(DragEvent event, SlideListCell cell) {
         if (event.getGestureSource() != cell &&
-               event.getDragboard().hasContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY)) {
+               event.getDragboard().hasContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY) && event.getDragboard().hasContent(DataFormats.PRAISENTER_INDEX)) {
             event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
         }
 
@@ -313,14 +317,14 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
 
     private void dragEntered(DragEvent event, SlideListCell cell) {
         if (event.getGestureSource() != cell &&
-                event.getDragboard().hasContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY)) {
+                event.getDragboard().hasContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY) && event.getDragboard().hasContent(DataFormats.PRAISENTER_INDEX)) {
             cell.setOpacity(0.3);
         }
     }
 
     private void dragExited(DragEvent event, SlideListCell cell) {
         if (event.getGestureSource() != cell &&
-                event.getDragboard().hasContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY)) {
+                event.getDragboard().hasContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY) && event.getDragboard().hasContent(DataFormats.PRAISENTER_INDEX)) {
             cell.setOpacity(1);
         }
     }
@@ -336,7 +340,7 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
         if (db.hasContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY) && db.hasContent(DataFormats.PRAISENTER_INDEX)) {
             ObservableList<SlideReference> items = this.getItems();
             
-            int sourceIndex = (int)db.getContent(DataFormats.PRAISENTER_INDEX);
+            int sourceIndex = Integer.parseInt((String)db.getContent(DataFormats.PRAISENTER_INDEX));
             Object content = db.getContent(DataFormats.PRAISENTER_SLIDE_REFERENCE_ARRAY);
             
             // is it being dragged from this list or another list?

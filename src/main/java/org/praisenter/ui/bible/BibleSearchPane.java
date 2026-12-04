@@ -391,7 +391,9 @@ public final class BibleSearchPane extends VBox {
 						
 						content.putString(String.join(Constants.NEW_LINE, verse.getText()));
 						Clipboard clipboard = Clipboard.getSystemClipboard();
-						clipboard.setContent(content);
+						if (!clipboard.setContent(content)) {
+							LOGGER.error("Failed to set the clipboard content for the current selection.");
+						}
 					});
 					
 					Node textNode = null;

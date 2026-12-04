@@ -175,8 +175,10 @@ public final class LibraryList extends BorderPane implements ActionPane {
 					content.putFiles(files);
 				}
 				content.putString(p.getName());
-				content.put(DataFormats.PRAISENTER_ID_LIST, ids);
-				db.setContent(content);
+				content.put(DataFormats.PRAISENTER_ID_LIST, ids.stream().map(UUID::toString).collect(Collectors.joining(",")));
+				if (!db.setContent(content)) {
+					LOGGER.error("Failed to set the dragboard content for the current selection.");
+				}
 				
 				e.consume();
 			});
@@ -835,12 +837,17 @@ public final class LibraryList extends BorderPane implements ActionPane {
 			
 			ClipboardContent content = new ClipboardContent();
 			content.putString(String.join(Constants.NEW_LINE, names));
-			if (image != null) content.putImage(image);
-			if (!files.isEmpty()) content.putFiles(files);
-			if (!ids.isEmpty()) content.put(DataFormats.PRAISENTER_ID_LIST, ids);
+			if (image != null) 
+				content.putImage(image);
+			if (!files.isEmpty()) 
+				content.putFiles(files);
+			if (!ids.isEmpty()) 
+				content.put(DataFormats.PRAISENTER_ID_LIST, ids.stream().map(UUID::toString).collect(Collectors.joining(",")));
 			
 			Clipboard clipboard = Clipboard.getSystemClipboard();
-			clipboard.setContent(content);
+			if (!clipboard.setContent(content)) {
+				LOGGER.error("Failed to set the clipboard content for the current selection.");
+			}
 			
 			this.fireEvent(new ActionStateChangedEvent(this, this, ActionStateChangedEvent.CLIPBOARD));
 		}
@@ -852,13 +859,13 @@ public final class LibraryList extends BorderPane implements ActionPane {
 		Clipboard clipboard = Clipboard.getSystemClipboard();
 		if (clipboard.hasContent(DataFormats.PRAISENTER_ID_LIST)) {
 			Object data = clipboard.getContent(DataFormats.PRAISENTER_ID_LIST);
-			if (data != null && data instanceof List) {
-				List<?> entries = (List<?>)data;
+			if (data != null && data instanceof String) {
+				String[] entries = ((String)data).split(",");
 				List<Persistable> items = new ArrayList<>();
 				boolean itemNoLongerExists = false;
-				for (Object entry : entries) {
-					if (entry instanceof UUID) {
-						UUID id = (UUID)entry; 
+				for (String entry : entries) {
+					if (entry != null && !entry.isEmpty()) {
+						UUID id = UUID.fromString(entry);
 						Persistable item = this.context.getWorkspaceManager().getPersistableById(id);
 						if (item != null) {
 							item = item.copy();

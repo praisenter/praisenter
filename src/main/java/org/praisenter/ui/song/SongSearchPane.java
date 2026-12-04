@@ -333,7 +333,9 @@ public final class SongSearchPane extends VBox {
 						
 						content.putString(String.join(Constants.NEW_LINE, verse.getText()));
 						Clipboard clipboard = Clipboard.getSystemClipboard();
-						clipboard.setContent(content);
+						if (!clipboard.setContent(content)) {
+							LOGGER.error("Failed to set the clipboard content for the selected section.");
+						}
 					});
 					
 

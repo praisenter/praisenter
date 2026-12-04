@@ -3,6 +3,8 @@ package org.praisenter.ui.pages;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.praisenter.async.ReadOnlyBackgroundTask;
 import org.praisenter.ui.Icons;
 import org.praisenter.ui.translations.Translations;
@@ -31,6 +33,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 final class BackgroundTaskDetailPane extends VBox {
+	private static final Logger LOGGER = LogManager.getLogger();
+
 	private final ObjectProperty<ReadOnlyBackgroundTask> task;
 	
 	private final StringProperty status;
@@ -188,7 +192,9 @@ final class BackgroundTaskDetailPane extends VBox {
 				
 				content.putString(copyText);
 				Clipboard clipboard = Clipboard.getSystemClipboard();
-				clipboard.setContent(content);
+				if (!clipboard.setContent(content)) {
+					LOGGER.error("Failed to set the clipboard content for the current selection.");
+				}
 			}
 		});
 		btnCopy.visibleProperty().bind(this.error);

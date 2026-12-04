@@ -475,7 +475,9 @@ public final class SlideEditor extends BorderPane implements DocumentEditor<Slid
 					content.put(DataFormats.PRAISENTER_SLIDE_COMPONENT_ARRAY, data);
 					
 					Clipboard clipboard = Clipboard.getSystemClipboard();
-					clipboard.setContent(content);
+					if (!clipboard.setContent(content)) {
+						LOGGER.error("Failed to set the clipboard content for the current selection.");
+					}
 					
 					if (isCut) {
 						this.slide.get().getComponents().removeAll(items);

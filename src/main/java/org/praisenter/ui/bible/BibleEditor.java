@@ -585,7 +585,9 @@ public final class BibleEditor extends BorderPane implements DocumentEditor<Bibl
 			try {
 				ClipboardContent content = this.getClipboardContentForSelection(true);
 				Clipboard clipboard = Clipboard.getSystemClipboard();
-				clipboard.setContent(content);
+				if (!clipboard.setContent(content)) {
+					LOGGER.error("Failed to set the clipboard content for the current selection.");
+				}
 				
 				if (isCut) {
 					Object parent = items.get(0).getParent().getValue();
@@ -642,7 +644,9 @@ public final class BibleEditor extends BorderPane implements DocumentEditor<Bibl
 			try {
 				Dragboard db = ((Node)e.getSource()).startDragAndDrop(TransferMode.COPY_OR_MOVE);
 				ClipboardContent content = this.getClipboardContentForSelection(false);
-				db.setContent(content);
+				if (!db.setContent(content)) {
+					LOGGER.error("Failed to set the dragboard content for the current selection.");
+				}
 			} catch (Exception ex) {
 				LOGGER.warn("Failed to create ClipboardContent for current selection (drag detected)", ex);
 			}
