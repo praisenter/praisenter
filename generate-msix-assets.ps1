@@ -47,58 +47,58 @@ $scales = @{ "100" = 1.0; "125" = 1.25; "150" = 1.5; "200" = 2.0; "400" = 4.0 }
 # 1. StoreLogo (Base: 50x50) + Unqualified Fallback
 Export-SquareAsset $SvgPath "StoreLogo.png" 50
 foreach ($scale in $scales.Keys) {
-    $dim = [math]::Round(50 * $scales[$scale])
+    $dim = [math]::Round(50 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-SquareAsset $SvgPath "StoreLogo.scale-$scale.png" $dim
 }
 
 # 2. SmallTile / Square71x71Logo (Base: 71x71) + Unqualified Fallback
 Export-SquareAsset $SvgPath "SmallTile.png" 71
 foreach ($scale in $scales.Keys) {
-    $dim = [math]::Round(71 * $scales[$scale])
+    $dim = [math]::Round(71 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-SquareAsset $SvgPath "SmallTile.scale-$scale.png" $dim
 }
 
 # 3. Square150x150Logo - Medium Tile (Base: 150x150) + Unqualified Fallback
 Export-SquareAsset $SvgPath "Square150x150Logo.png" 150
 foreach ($scale in $scales.Keys) {
-    $dim = [math]::Round(150 * $scales[$scale])
+    $dim = [math]::Round(150 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-SquareAsset $SvgPath "Square150x150Logo.scale-$scale.png" $dim
 }
 
 # 4. Wide310x150Logo - Wide Tile (Base: 310x150) + Unqualified Fallback
 Export-RectAsset $SvgPath "Wide310x150Logo.png" 310 150 0.65
 foreach ($scale in $scales.Keys) {
-    $w = [math]::Round(310 * $scales[$scale])
-    $h = [math]::Round(150 * $scales[$scale])
+    $w = [math]::Round(310 * $scales[$scale], [MidpointRounding]::AwayFromZero)
+    $h = [math]::Round(150 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-RectAsset $SvgPath "Wide310x150Logo.scale-$scale.png" $w $h 0.65
 }
 
 # 5. LargeTile / Square310x310Logo (Base: 310x310) + Unqualified Fallback
 Export-SquareAsset $SvgPath "LargeTile.png" 310
 foreach ($scale in $scales.Keys) {
-    $dim = [math]::Round(310 * $scales[$scale])
+    $dim = [math]::Round(310 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-SquareAsset $SvgPath "LargeTile.scale-$scale.png" $dim
 }
 
 # 6. SplashScreen (Base: 620x300) + Unqualified Fallback
 Export-RectAsset $SvgPath "SplashScreen.png" 620 300 0.50
 foreach ($scale in $scales.Keys) {
-    $w = [math]::Round(620 * $scales[$scale])
-    $h = [math]::Round(300 * $scales[$scale])
+    $w = [math]::Round(620 * $scales[$scale], [MidpointRounding]::AwayFromZero)
+    $h = [math]::Round(300 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-RectAsset $SvgPath "SplashScreen.scale-$scale.png" $w $h 0.50
 }
 
 # 7. BadgeLogo (Base: 24x24) + Unqualified Fallback (Optional lockscreen/taskbar badge)
 Export-SquareAsset $BadgeSvgPath "BadgeLogo.png" 24
 foreach ($scale in $scales.Keys) {
-    $dim = [math]::Round(24 * $scales[$scale])
+    $dim = [math]::Round(24 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-SquareAsset $BadgeSvgPath "BadgeLogo.scale-$scale.png" $dim
 }
 
 # 8. Square44x44Logo - Base Fallback + Scale variants (Base: 44x44)
 Export-SquareAsset $SvgPath "Square44x44Logo.png" 44
 foreach ($scale in $scales.Keys) {
-    $dim = [math]::Round(44 * $scales[$scale])
+    $dim = [math]::Round(44 * $scales[$scale], [MidpointRounding]::AwayFromZero)
     Export-SquareAsset $SvgPath "Square44x44Logo.scale-$scale.png" $dim
 }
 
