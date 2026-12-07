@@ -27,6 +27,7 @@ import org.praisenter.ui.DataFormats;
 import org.praisenter.ui.GlobalContext;
 import org.praisenter.ui.events.ActionStateChangedEvent;
 import org.praisenter.ui.translations.Translations;
+import org.praisenter.utility.RuntimeProperties;
 
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -281,8 +282,15 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
         }
 
         ObservableList<SlideReference> items = this.getItems();
+		
+		TransferMode mode = TransferMode.MOVE;
+		if (RuntimeProperties.IS_LINUX_OS) {
+			mode = event.isShiftDown() ? TransferMode.MOVE : TransferMode.COPY;
+		} else {
+			mode = event.isShortcutDown() ? TransferMode.COPY : TransferMode.MOVE;
+		}
 
-        Dragboard dragboard = startDragAndDrop(TransferMode.COPY_OR_MOVE);
+        Dragboard dragboard = startDragAndDrop(mode);
         ClipboardContent content = new ClipboardContent();
 
         // set the content
