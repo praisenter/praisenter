@@ -1,10 +1,10 @@
 package org.praisenter.ui;
 
+import java.lang.management.ManagementFactory;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -67,11 +67,9 @@ public final class CdsHealthChecker {
     }
 
     private static final Path getCdsFilePath() {
-        return ProcessHandle.current()
-            .info()
-            .arguments()
+        return ManagementFactory.getRuntimeMXBean()
+            .getInputArguments()
             .stream()
-            .flatMap(args -> Arrays.stream(args))
             .filter(arg -> arg.startsWith("-XX:SharedArchiveFile="))
             .map(arg -> arg.substring("-XX:SharedArchiveFile=".length()))
             .map(Path::of)

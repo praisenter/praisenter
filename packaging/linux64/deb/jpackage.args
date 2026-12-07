@@ -33,4 +33,4 @@
 --java-options "-Dpraisenter.ndi.dir=$APPDIR/natives/ndi/lib"
 --java-options "-Xshare:auto"
 --java-options "-XX:+AutoCreateSharedArchive"
---java-options "-XX:SharedArchiveFile=${HOME}/.cache/org.praisenter.jsa"
+--java-options "-XX:SharedArchiveFile=${HOME}/org.praisenter.jsa"
