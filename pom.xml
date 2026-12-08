@@ -415,6 +415,39 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>remove-runtime-commands</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                        <configuration>
+                            <excludeDefaultDirectories>true</excludeDefaultDirectories>
+                            <filesets>
+                                <fileset>
+                                    <directory>${project.build.directory}/jvm-image</directory>
+                                    <includes>
+                                        <!-- Keep a non-matching include so an empty list cannot delete the image. -->
+                                        <include>__no_runtime_files_selected__</include>
+                                        <!-- Paths are relative to jvm-image -->
+                                        <!-- These are for Windows -->
+                                        <include>bin/java.exe</include>
+                                        <include>bin/javaw.exe</include>
+                                        <include>bin/keytool.exe</include>
+                                        <!-- These are for Linux/macOS -->
+                                        <include>bin/java</include>
+                                        <include>bin/keytool</include>
+                                    </includes>
+                                </fileset>
+                            </filesets>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
         <pluginManagement>
             <plugins>
