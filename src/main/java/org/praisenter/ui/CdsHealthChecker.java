@@ -38,7 +38,7 @@ public final class CdsHealthChecker {
         Thread.ofVirtual().name("cds-health-check").start(() -> {
             LOGGER.info("Performing CDS health check");
             Path cdsFilePath = getCdsFilePath();
-            LOGGER.debug("CDS file path: '{}'", cdsFilePath);
+            LOGGER.debug("CDS file path supplied by JVM argument: '{}'", cdsFilePath);
             if (cdsFilePath == null) {
                 LOGGER.warn("Couldn't determine CDS file path from JVM arguments");
                 return;
@@ -50,7 +50,7 @@ public final class CdsHealthChecker {
                 return;
             }
 
-            LOGGER.debug("Checking if CDS file is invalid");
+            LOGGER.debug("Validating CDS file");
             if (isCdsFileInvalid(cdsFilePath)) {
                 try {
                     LOGGER.debug("The CDS file: '{}' is invalid. Attempting to delete it.", cdsFilePath);
@@ -62,6 +62,8 @@ public final class CdsHealthChecker {
                 } catch (Exception ex) {
                     LOGGER.warn("Failed to delete invalid CDS file: '{}'", cdsFilePath, ex);
                 }
+            } else {
+                LOGGER.info("CDS health check complete");
             }
         });
     }

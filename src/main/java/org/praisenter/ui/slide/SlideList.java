@@ -18,7 +18,6 @@ import org.praisenter.data.TextStore;
 import org.praisenter.data.json.JsonIO;
 import org.praisenter.data.slide.Slide;
 import org.praisenter.data.slide.SlideComponent;
-//import org.praisenter.data.slide.Slide;
 import org.praisenter.data.slide.SlideReference;
 import org.praisenter.data.slide.text.TextPlaceholderComponent;
 import org.praisenter.ui.Action;
@@ -412,7 +411,7 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
 	            
 	            // removing the item (if it's before the drop target)
 	            // would change the index of the target
-	            if (sourceIndex < targetIndex && fromThis) {
+	            if (sourceIndex < targetIndex && fromThis && txMode == TransferMode.MOVE) {
 	            	targetIndex--;
 	            }
 	            
