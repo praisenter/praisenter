@@ -282,14 +282,14 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
 
         ObservableList<SlideReference> items = this.getItems();
 		
-		TransferMode mode = TransferMode.MOVE;
+		TransferMode[] modes = new TransferMode[] { TransferMode.MOVE };
 		if (RuntimeProperties.IS_LINUX_OS) {
-			mode = event.isShiftDown() ? TransferMode.MOVE : TransferMode.COPY;
+			modes = new TransferMode[] { event.isShiftDown() ? TransferMode.MOVE : TransferMode.COPY };
 		} else {
-			mode = event.isShortcutDown() ? TransferMode.COPY : TransferMode.MOVE;
+			modes = TransferMode.COPY_OR_MOVE;
 		}
 
-        Dragboard dragboard = startDragAndDrop(mode);
+        Dragboard dragboard = startDragAndDrop(modes);
         ClipboardContent content = new ClipboardContent();
 
         // set the content
