@@ -285,6 +285,8 @@ public final class SlideList extends ListView<SlideReference> implements ActionP
 		TransferMode[] modes = new TransferMode[] { TransferMode.MOVE };
 		if (RuntimeProperties.IS_LINUX_OS) {
 			modes = new TransferMode[] { event.isShiftDown() ? TransferMode.MOVE : TransferMode.COPY };
+		} else if (RuntimeProperties.IS_MAC_OS) {
+			modes = new TransferMode[] { event.isAltDown() ? TransferMode.COPY : TransferMode.MOVE };
 		} else {
 			modes = TransferMode.COPY_OR_MOVE;
 		}
